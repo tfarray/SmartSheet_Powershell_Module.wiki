@@ -1,0 +1,19 @@
+= Welcome to the SmartSheet_Powershell_Module wiki! =
+== Installation of the module ==
+* Copy the directory Smartsheet to C:\Program Files\WindowsPowerShell\Modules\
+** Run powershell 
+    Set-ExecutionPolicy bypass
+    Set-SmartSheetAPIToken [Your Token]
+    import-module smartsheet
+
+== Get a smartsheet ==
+    $ss = get-smartsheet MySmartSheet
+    $ss.table | ft -autosize
+
+== Update a smartsheet row == 
+We have a sheet with 2 column : name, age
+I want to update the age of Thomas F. :
+    $Row = $ss.table | ? { $_.name -like "Thomas F." }
+    $Row.Age = 40
+    $Row.update()
+
