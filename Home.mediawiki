@@ -20,9 +20,19 @@ I want to update the age of Thomas F. :
     $Row.update()
 
 == Add / remove rows  == 
-I want to add a new row below Thomas f.
-    $Row.addRow
-    
+I want to add a new row at the top of the smartsheet :
+    $NewRow = new-object psobject -property @{name = "Albert G."}
+    Add-SmartSheetRow $Row -SS $SS
+I want to add a row just after Thomas F., and I want to use this Row as model
+    $ReferenceRow =  $ss.table | ? { $_.name -like "Thomas F." }
+    $NewRow = new-object psobject -property @{name = "Albert G."}
+    # Method 1
+     Add-SmartSheetRow $NewRow -ReferenceRow $ReferenceRow -Placement siblingId
+    # Method 2
+     $ReferenceRow.AddRow($NewRow)
+I want to add a new Child Row
+    $ReferenceRow.AddChild($NewRow)
+
 = What the @?!@# this module is doing =
 If you want to see what is happening behind the scene, you may add -verbose to any command
     Get-smartsheet MySS -verbose
