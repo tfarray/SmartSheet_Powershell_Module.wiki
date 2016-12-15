@@ -1,14 +1,16 @@
 = Welcome to the SmartSheet_Powershell_Module wiki! =
 == Installation of the module ==
 * Copy the directory Smartsheet to C:\Program Files\WindowsPowerShell\Modules\
-** Run powershell 
+* Run powershell 
     Set-ExecutionPolicy bypass
     Set-SmartSheetAPIToken [Your Token]
     import-module smartsheet
 
-== Get a smartsheet ==
+== Get a smartsheet onscreen ==
     $ss = get-smartsheet MySmartSheet
     $ss.table | ft -autosize
+if you want a graphical view, you can also do
+    $ss.table | Out-GridView
 
 == Update a smartsheet row == 
 We have a sheet with 2 column : name, age
@@ -16,4 +18,6 @@ I want to update the age of Thomas F. :
     $Row = $ss.table | ? { $_.name -like "Thomas F." }
     $Row.Age = 40
     $Row.update()
+
+
 
