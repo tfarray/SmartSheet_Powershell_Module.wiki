@@ -19,5 +19,13 @@ I want to update the age of Thomas F. :
     $Row.Age = 40
     $Row.update()
 
+== Add / remove rows  == 
+I want to add a new row below Thomas f.
+    $Row.addRow
+    
+= What the @?!@# this module is doing =
+If you want to see what is happening behind the scene, you may add -verbose to any command
+    Get-smartsheet MySS -verbose
+you will then see the Jason data, the Web request ... and so on
 
 
